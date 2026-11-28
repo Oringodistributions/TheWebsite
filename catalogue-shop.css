@@ -201,3 +201,33 @@
 @media(max-width:1000px){.oc-grid{grid-template-columns:repeat(auto-fill,minmax(225px,1fr))}.oc-product-image{height:270px;min-height:270px}}
 @media(max-width:550px){.oc-grid{grid-template-columns:1fr;gap:.95rem}.oc-product-image{height:310px;min-height:310px}.oc-card-body h3{font-size:1.07rem}.oc-card-body{padding:1rem}.oc-ask{font-size:1.05rem}}
 @media print{.oc-product-image{height:45mm!important;min-height:45mm!important}.oc-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.oc-zoom-trigger,.oc-photo-dialog{display:none!important}}
+
+/* Product range preview and homepage feature */
+.range-hero { background: #f5eddb; padding: clamp(1.25rem, 4vw, 4rem); gap: clamp(1rem, 3vw, 3rem); }
+.range-hero-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; padding: 0; min-width: 0; }
+.range-hero-tiles a { background: #fff; color: #183c2a; border-radius: 1rem; overflow: hidden; text-decoration: none; display: grid; }
+.range-hero-tiles a:first-child { grid-column: 1 / -1; }
+.range-hero-tiles img { width: 100%; height: clamp(5rem, 11vw, 10rem); object-fit: contain; background: #fff; }
+.range-hero-tiles a:first-child img { height: clamp(8rem, 15vw, 14rem); }
+.range-hero-tiles a > span { padding: .55rem .8rem; font-weight: 700; background: #183c2a; color: white; }
+.range-hero-tiles a:hover > span { background: #2e5b42; }
+.range-preview { padding-block: clamp(2rem, 5vw, 5rem); scroll-margin-top: 7rem; color: #183c2a; }
+.range-preview h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; }
+.range-nav { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: 1rem 2rem; }
+.range-nav a { color: #183c2a; background: #f5eddb; border-radius: 2rem; padding: .55rem .8rem; text-decoration: none; }
+.range-nav a:hover { background: #ead9b7; }
+.range-group { margin-block: 2rem 3rem; scroll-margin-top: 7rem; }
+.range-group > h3 { font-size: clamp(1.25rem, 3vw, 1.75rem); margin-bottom: 1rem; }
+.range-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: .9rem; }
+.range-card { background: #fffaf0; border: 1px solid #e9e0cd; border-radius: 1rem; overflow: hidden; }
+.range-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 11; object-fit: contain; background: white; }
+.range-card > div { padding: .85rem; }
+.range-card h3 { font-size: 1rem; margin: 0; }
+.range-card p { font-size: .92rem; line-height: 1.45; margin: .35rem 0 0; }
+@media (max-width: 600px) {
+  .range-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+}
+@media (min-width: 901px) {
+  .range-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); }
+  .range-hero .pantry-copy h1 { font-size: clamp(3.5rem, 6.8vw, 7rem); white-space: normal; line-height: .94; }
+}
