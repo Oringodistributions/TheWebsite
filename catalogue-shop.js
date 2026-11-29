@@ -48,7 +48,7 @@ function renderCards(){
   article.className="oc-product";
   article.dataset.sku=p.sku;
   var photo='<div class="oc-original-photo"><img loading="lazy" alt="Photo of '+name+'" src="'+enc(p.image_url)+'">'+
-    '<button type="button" class="oc-zoom-trigger" data-zoom="'+sku+'" aria-label="Enlarge photograph of '+name+'"><i class="fas fa-expand" aria-hidden="true"></i></button></div>';
+    '<button type="button" class="oc-zoom-trigger" aria-label="Enlarge photograph of '+name+'"><i class="fas fa-expand" aria-hidden="true"></i></button></div>';
   var msg="Hello Oringo Distributions. Please quote "+clean(p.name)+" ("+p.sku+") and delivery to my UK or European address."+ (p.variant_split_required?" Please confirm the pack/flavour option.":"");
   article.innerHTML='<div class="oc-product-image">'+photo+'</div><div class="oc-card-body">'+
     '<small class="oc-category">'+enc(p.category)+'</small><h3>'+name+'</h3>'+
@@ -121,28 +121,31 @@ function init(){
  el("shop-sort").addEventListener("change",function(e){state.sort=e.target.value;renderCards()});
  el("shop-buyer").addEventListener("change",function(e){state.buyer=e.target.value});
  el("shop-products").addEventListener("click",function(e){
-  var zoom=e.target.closest("[data-zoom]");
-  var photo=e.target.closest(".oc-original-photo");
-  if(zoom||photo){
-   var card=e.target.closest(".oc-product");
-   var sku=zoom?zoom.dataset.zoom:card&&card.dataset.sku;
-   var p=state.products.find(function(x){return x.sku===sku});
-   if(p&&(p.image_source==="ORINGO_UPLOAD"||p.image_source==="CLIENT_SUPPLIED")&&p.image_url&&p.image_url.indexOf("images/products/")===0){
-    var dialog=el("shop-photo-dialog");
-    el("shop-photo-zoomed").src=p.image_url;
-    el("shop-photo-zoomed").alt="Enlarged client product image: "+clean(p.name);
-    el("shop-photo-caption").textContent=clean(p.name)+"";
-    if(typeof dialog.showModal==="function")dialog.showModal();
-    else dialog.setAttribute("open","");
-   }
-   return;
-  }
   var b=e.target.closest("[data-action='add']");if(b)qty(b.dataset.sku,1)
  });
  el("shop-basket-items").addEventListener("click",function(e){var b=e.target.closest("[data-action]");if(b)qty(b.dataset.sku,b.dataset.action==="plus"?1:-1)});
  el("shop-basket-send").addEventListener("click",send);
- el("shop-photo-close").addEventListener("click",function(){el("shop-photo-dialog").close()});
- el("shop-photo-dialog").addEventListener("click",function(e){if(e.target===el("shop-photo-dialog"))el("shop-photo-dialog").close()});
+ var photoDialog=el("shop-photo-dialog");
+ function closePhoto(){
+  if(typeof photoDialog.close==="function")photoDialog.close();
+  else photoDialog.removeAttribute("open");
+ }
+ function enlargePhoto(e){
+  var photo=e.target.closest(".oc-original-photo");
+  if(!photo||photoDialog.open)return;
+  var image=photo.querySelector("img");
+  var title=photo.closest(".oc-product").querySelector("h3, h4").textContent;
+  el("shop-photo-zoomed").src=image.currentSrc||image.src;
+  el("shop-photo-zoomed").alt=image.alt;
+  el("shop-photo-caption").textContent=title;
+  photo.querySelector(".oc-zoom-trigger").focus({preventScroll:true});
+  if(typeof photoDialog.showModal==="function")photoDialog.showModal();
+  else photoDialog.setAttribute("open","");
+ }
+ el("shop-products").addEventListener("click",enlargePhoto);
+ el("range-preview").addEventListener("click",enlargePhoto);
+ el("shop-photo-close").addEventListener("click",closePhoto);
+ photoDialog.addEventListener("click",function(e){if(e.target===photoDialog)closePhoto()});
  el("shop-mobile-basket").addEventListener("click",function(){
   el("shop-enquiry-panel").scrollIntoView({behavior:"smooth",block:"start"});
   el("shop-enquiry-panel").focus({preventScroll:true});

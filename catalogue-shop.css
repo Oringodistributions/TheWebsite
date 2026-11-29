@@ -276,3 +276,9 @@
   outline: 3px solid #436b51;
   outline-offset: 3px;
 }
+
+.oc-original-photo { cursor: zoom-in; }
+.oc-zoom-trigger:focus-visible {
+  outline: 3px solid #edb447;
+  outline-offset: 2px;
+}
