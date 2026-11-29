@@ -218,14 +218,22 @@
 .range-nav a:hover { background: #ead9b7; }
 .range-group { margin-block: 2rem 3rem; scroll-margin-top: 7rem; }
 .range-group > h3 { font-size: clamp(1.25rem, 3vw, 1.75rem); margin-bottom: 1rem; }
-.range-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: .9rem; }
-.range-card { background: #fffaf0; border: 1px solid #e9e0cd; border-radius: 1rem; overflow: hidden; }
-.range-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 11; object-fit: contain; background: white; }
-.range-card > div { padding: .85rem; }
-.range-card h3 { font-size: 1rem; margin: 0; }
-.range-card p { font-size: .92rem; line-height: 1.45; margin: .35rem 0 0; }
-@media (max-width: 600px) {
-  .range-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.range-card h4 {
+  color: #1b3f2c;
+  font-size: 1.08rem;
+  line-height: 1.4;
+  margin: .35rem 0 .6rem;
+}
+.range-caption {
+  color: #496a5d;
+  font-size: .92rem;
+  line-height: 1.45;
+  margin: 0 0 1rem;
+}
+.range-card .oc-ask { gap: .45rem; }
+.range-card .oc-ask:focus-visible {
+  outline: 3px solid #edb447;
+  outline-offset: 2px;
 }
 @media (min-width: 901px) {
   .range-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); }
