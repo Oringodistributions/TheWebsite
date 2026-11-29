@@ -231,3 +231,40 @@
   .range-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); }
   .range-hero .pantry-copy h1 { font-size: clamp(3.5rem, 6.8vw, 7rem); white-space: normal; line-height: .94; }
 }
+
+.range-age-gate {
+  background: #fffaf0;
+  border: 1px solid #e9e0cd;
+  border-radius: 1rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.range-age-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem 1.25rem;
+  margin-top: .85rem;
+}
+
+.range-age-actions button {
+  background: #183c2a;
+  color: white;
+  border: 0;
+  border-radius: .55rem;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  min-height: 44px;
+  padding: .6rem 1rem;
+}
+
+.range-age-actions a {
+  color: #183c2a;
+  text-decoration: underline;
+}
+
+.range-age-actions :focus-visible {
+  outline: 3px solid #436b51;
+  outline-offset: 3px;
+}
